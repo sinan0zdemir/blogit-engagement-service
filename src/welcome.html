@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Welcome to Service</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 40px;
+        padding: 20px;
+        background-color: #f4f4f4;
+        text-align: center;
+      }
+      .container {
+        max-width: 600px;
+        margin: 0 auto;
+        padding: 20px;
+        background: white;
+        border-radius: 8px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      }
+      h1 {
+        color: #333;
+      }
+      p {
+        color: #666;
+      }
+      ul {
+        list-style-type: none;
+        padding: 0;
+      }
+      li {
+        background: #eaeaea;
+        margin: 5px 0;
+        padding: 10px;
+        border-radius: 4px;
+      }
+      .download {
+        display: inline-block;
+        margin-top: 20px;
+        padding: 10px 15px;
+        background: #007bff;
+        color: white;
+        text-decoration: none;
+        border-radius: 4px;
+      }
+      .download:hover {
+        background: #0056b3;
+      }
+    </style>
+  </head>
+  <script>
+    async function logout() {
+      try {
+        const response = await fetch("/logout", {
+          method: "POST",
+          credentials: "include", // to send cookies if necessary
+          headers: {
+            "Content-Type": "application/json",
+          },
+        });
+        if (response.ok) {
+          window.location.href = "/login"; // redirect to login or home
+        } else {
+          alert("Logout failed");
+        }
+      } catch (err) {
+        console.error("Logout error:", err);
+      }
+    }
+  </script>
+  <body>
+    <div class="container">
+      <h1>Welcome to blogit-engagement Service</h1>
+      <p>
+        Handles all reader/user interactions (comments, likes, bookmarks,
+        reading history) and following/subscription relationships for articles,
+        authors, and domains.
+      </p>
+      <h2>Available Routes</h2>
+      <ul>
+        <li><strong>getComment</strong> => GET /comments/:commentId</li>
+
+        <li><strong>createComment</strong> => POST /comments</li>
+
+        <li><strong>updateComment</strong> => PATCH /comments/:commentId</li>
+
+        <li><strong>deleteComment</strong> => DELETE /comments/:commentId</li>
+
+        <li><strong>listComments</strong> => GET /comments</li>
+
+        <li><strong>getLike</strong> => GET /likes/:likeId</li>
+
+        <li><strong>createLike</strong> => POST /likes</li>
+
+        <li><strong>deleteLike</strong> => DELETE /likes/:likeId</li>
+
+        <li><strong>listLikes</strong> => GET /likes</li>
+
+        <li><strong>getBookmark</strong> => GET /bookmarks/:bookmarkId</li>
+
+        <li><strong>createBookmark</strong> => POST /bookmarks</li>
+
+        <li>
+          <strong>deleteBookmark</strong> => DELETE /bookmarks/:bookmarkId
+        </li>
+
+        <li><strong>listBookmarks</strong> => GET /bookmarks</li>
+
+        <li>
+          <strong>getReadingHistory</strong> => GET
+          /readinghistories/:readingHistoryId
+        </li>
+
+        <li><strong>createReadingHistory</strong> => POST /readinghistories</li>
+
+        <li>
+          <strong>updateReadingHistory</strong> => PATCH
+          /readinghistories/:readingHistoryId
+        </li>
+
+        <li>
+          <strong>deleteReadingHistory</strong> => DELETE
+          /readinghistories/:readingHistoryId
+        </li>
+
+        <li><strong>listReadingHistory</strong> => GET /readinghistory</li>
+
+        <li><strong>getFollow</strong> => GET /follows/:followId</li>
+
+        <li><strong>createFollow</strong> => POST /follows</li>
+
+        <li><strong>deleteFollow</strong> => DELETE /follows/:followId</li>
+
+        <li><strong>listFollows</strong> => GET /follows</li>
+      </ul>
+      <a class="download" href="/swagger">Go to Swagger Page</a>
+      <br />
+      <a class="download" href="/getPostmanCollection" download
+        >Download Postman Collection</a
+      >
+      $loginInfo
+    </div>
+  </body>
+</html>

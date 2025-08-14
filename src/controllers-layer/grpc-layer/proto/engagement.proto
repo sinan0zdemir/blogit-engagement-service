@@ -1,0 +1,70 @@
+
+syntax = "proto3";
+
+package engagement;
+
+import "google/protobuf/struct.proto";
+import "google/protobuf/timestamp.proto";
+message comment {
+    string id = 1;
+    string articleId = 2;
+    string authorId = 3;
+    string parentId = 4;
+    string content = 5;
+    bool isEdited = 6;
+    bool isVisible = 7;
+    int32 moderationStatus = 8;
+}
+message like {
+    string id = 1;
+    string userId = 2;
+    string articleId = 3;
+}
+message bookmark {
+    string id = 1;
+    string userId = 2;
+    string articleId = 3;
+}
+message readingHistory {
+    string id = 1;
+    string userId = 2;
+    string articleId = 3;
+    google.protobuf.Timestamp lastReadAt = 4;
+    int32 readingSeconds = 5;
+}
+message follow {
+    string id = 1;
+    string userId = 2;
+    string targetId = 3;
+    int32 targetType = 4;
+}
+
+
+
+
+
+
+
+
+message VoidRequest {}
+
+message CurrentUserReply {
+    string userId = 1;
+    string sessionId = 2;
+    string fullname = 3;
+    string email = 4;
+    string roleId = 5;
+    string avatar = 6;
+    bool emailVerified = 7;
+            repeated string userGroupNames = 8;
+    repeated string userGroupIdList = 9;string accessToken = 10;
+}
+
+message HelloMessageReply {
+    string hello = 1;
+}
+
+service engagementService {
+    rpc currentUser(VoidRequest) returns (CurrentUserReply);
+    rpc helloMessage(VoidRequest) returns (HelloMessageReply);
+}

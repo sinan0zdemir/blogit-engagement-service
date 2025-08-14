@@ -1,0 +1,677 @@
+{
+  "info": {
+    "name": "blogit-engagement-service API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "getComment",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "ExampleValue",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{serviceUrl}}//comments/:commentId",
+          "host": [
+            "{{serviceUrl}}"
+          ],
+          "path": [
+            "comments",
+            ":commentId"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "createComment",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "ExampleValue",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"articleId\": \"ID\",\n  \"parentId\": \"ID\",\n  \"content\": \"Text\",\n  \"isEdited\": \"Boolean\",\n  \"isVisible\": \"Boolean\",\n  \"moderationStatus\": \"Enum\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{serviceUrl}}//comments",
+          "host": [
+            "{{serviceUrl}}"
+          ],
+          "path": [
+            "comments"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "updateComment",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "ExampleValue",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PATCH",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"content\": \"Text\",\n  \"isVisible\": \"Boolean\",\n  \"moderationStatus\": \"Enum\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{serviceUrl}}//comments/:commentId",
+          "host": [
+            "{{serviceUrl}}"
+          ],
+          "path": [
+            "comments",
+            ":commentId"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "deleteComment",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "ExampleValue",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{serviceUrl}}//comments/:commentId",
+          "host": [
+            "{{serviceUrl}}"
+          ],
+          "path": [
+            "comments",
+            ":commentId"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "listComments",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "ExampleValue",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{serviceUrl}}//comments",
+          "host": [
+            "{{serviceUrl}}"
+          ],
+          "path": [
+            "comments"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "getLike",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "ExampleValue",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{serviceUrl}}//likes/:likeId",
+          "host": [
+            "{{serviceUrl}}"
+          ],
+          "path": [
+            "likes",
+            ":likeId"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "createLike",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "ExampleValue",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"articleId\": \"ID\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{serviceUrl}}//likes",
+          "host": [
+            "{{serviceUrl}}"
+          ],
+          "path": [
+            "likes"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "deleteLike",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "ExampleValue",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{serviceUrl}}//likes/:likeId",
+          "host": [
+            "{{serviceUrl}}"
+          ],
+          "path": [
+            "likes",
+            ":likeId"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "listLikes",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "ExampleValue",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{serviceUrl}}//likes",
+          "host": [
+            "{{serviceUrl}}"
+          ],
+          "path": [
+            "likes"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "getBookmark",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "ExampleValue",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{serviceUrl}}//bookmarks/:bookmarkId",
+          "host": [
+            "{{serviceUrl}}"
+          ],
+          "path": [
+            "bookmarks",
+            ":bookmarkId"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "createBookmark",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "ExampleValue",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"articleId\": \"ID\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{serviceUrl}}//bookmarks",
+          "host": [
+            "{{serviceUrl}}"
+          ],
+          "path": [
+            "bookmarks"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "deleteBookmark",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "ExampleValue",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{serviceUrl}}//bookmarks/:bookmarkId",
+          "host": [
+            "{{serviceUrl}}"
+          ],
+          "path": [
+            "bookmarks",
+            ":bookmarkId"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "listBookmarks",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "ExampleValue",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{serviceUrl}}//bookmarks",
+          "host": [
+            "{{serviceUrl}}"
+          ],
+          "path": [
+            "bookmarks"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "getReadingHistory",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "ExampleValue",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{serviceUrl}}//readinghistories/:readingHistoryId",
+          "host": [
+            "{{serviceUrl}}"
+          ],
+          "path": [
+            "readinghistories",
+            ":readingHistoryId"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "createReadingHistory",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "ExampleValue",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"articleId\": \"ID\",\n  \"lastReadAt\": \"Date\",\n  \"readingSeconds\": \"Integer\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{serviceUrl}}//readinghistories",
+          "host": [
+            "{{serviceUrl}}"
+          ],
+          "path": [
+            "readinghistories"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "updateReadingHistory",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "ExampleValue",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PATCH",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"lastReadAt\": \"Date\",\n  \"readingSeconds\": \"Integer\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{serviceUrl}}//readinghistories/:readingHistoryId",
+          "host": [
+            "{{serviceUrl}}"
+          ],
+          "path": [
+            "readinghistories",
+            ":readingHistoryId"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "deleteReadingHistory",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "ExampleValue",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{serviceUrl}}//readinghistories/:readingHistoryId",
+          "host": [
+            "{{serviceUrl}}"
+          ],
+          "path": [
+            "readinghistories",
+            ":readingHistoryId"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "listReadingHistory",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "ExampleValue",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{serviceUrl}}//readinghistory",
+          "host": [
+            "{{serviceUrl}}"
+          ],
+          "path": [
+            "readinghistory"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "getFollow",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "ExampleValue",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{serviceUrl}}//follows/:followId",
+          "host": [
+            "{{serviceUrl}}"
+          ],
+          "path": [
+            "follows",
+            ":followId"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "createFollow",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "ExampleValue",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"targetId\": \"ID\",\n  \"targetType\": \"Enum\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{serviceUrl}}//follows",
+          "host": [
+            "{{serviceUrl}}"
+          ],
+          "path": [
+            "follows"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "deleteFollow",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "ExampleValue",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{serviceUrl}}//follows/:followId",
+          "host": [
+            "{{serviceUrl}}"
+          ],
+          "path": [
+            "follows",
+            ":followId"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "listFollows",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "ExampleValue",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{serviceUrl}}//follows",
+          "host": [
+            "{{serviceUrl}}"
+          ],
+          "path": [
+            "follows"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
